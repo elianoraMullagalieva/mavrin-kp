@@ -85,7 +85,7 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
    в процентах кадра: «Ход.» ложится на чёрный свитер, остальные — на стену. */
 .hero3 { max-width: 2400px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-r); --p: 0; }
 .h3-frame { container-type: inline-size; position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 2752 / 1400; background: #d9dadb; color: var(--ink); isolation: isolate; }
-.h3-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; transform: scale(calc(1 + var(--p) * .04)); transform-origin: 50% 30%; filter: contrast(.97) saturate(.9); }
+.h3-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; transform: none; filter: contrast(.97) saturate(.9); }
 .h3-frame::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .h3-nav { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: clamp(1rem, .7rem + .8vw, 1.8rem) clamp(1.1rem, .6rem + 1.6vw, 2.6rem); font-size: clamp(1rem, .9rem + .25vw, 1.25rem); z-index: 3; }
@@ -600,7 +600,7 @@ q, .lead, .step-t p, .aud p { text-wrap: pretty; }
 .hero-sw button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .hero-sw + .hero-note { margin-top: .5rem; }
 /* плашка клуба — дорогое стекло: сильное размытие, тонкий светлый край, блик сверху */
-.h3-club { background: rgba(255,255,255,.34) !important; border: 1px solid rgba(255,255,255,.55) !important; -webkit-backdrop-filter: blur(16px) saturate(1.3) !important; backdrop-filter: blur(16px) saturate(1.3) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 18px 50px rgba(8,8,8,.12); }
+.h3-club { background: rgba(255,255,255,.34) !important; border: 1px solid rgba(255,255,255,.55) !important; -webkit-backdrop-filter: blur(12px) saturate(1.25) !important; backdrop-filter: blur(12px) saturate(1.25) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 18px 50px rgba(8,8,8,.12); }
 /* тёмная стена (индиго, терракота): тексты светлые, стекло дымчатое, как в Tenista */
 .h3-frame.on-dark { color: #fff; }
 .h3-frame.on-dark .h3-nav nav, .h3-frame.on-dark .h3-tel, .h3-frame.on-dark .h3-w small, .h3-frame.on-dark .h3-sign span { color: rgba(255,255,255,.82); }
@@ -742,12 +742,14 @@ q, .lead, .step-t p, .aud p { text-wrap: pretty; }
 /* первый экран — по очереди: кадр, меню, слова, имя, плашка, кнопка */
 .js .h3-img { opacity: 0; transition: opacity 1.1s var(--ease); }
 .js .hero3.in .h3-img { opacity: 1; }
-.js .h3-nav, .js .h3-sign, .js .h3-club, .js .h3-cta { opacity: 0; translate: 0 14px; transition: opacity .9s var(--ease), translate .9s var(--ease), color .5s, background-color .5s; }
-.js .hero3.in .h3-nav { opacity: 1; translate: 0; transition-delay: .15s; }
+/* задержка только у появления; перекрашивание при смене стены почти мгновенное */
+.js .h3-nav { --d: .15s; } .js .h3-sign { --d: .85s; } .js .h3-club { --d: 1s; } .js .h3-cta { --d: 1.15s; }
+.js .h3-nav, .js .h3-sign, .js .h3-club, .js .h3-cta { opacity: 0; translate: 0 14px; transition: opacity .9s var(--ease) var(--d, 0s), translate .9s var(--ease) var(--d, 0s), color .2s, background-color .2s, border-color .2s, box-shadow .2s; }
+.js .hero3.in .h3-nav { opacity: 1; translate: 0; }
 .js .h3-w.a { transition-delay: .35s !important; } .js .h3-w.b { transition-delay: .5s !important; } .js .h3-w.c { transition-delay: .65s !important; }
-.js .hero3.in .h3-sign { opacity: 1; translate: 0; transition-delay: .85s; }
-.js .hero3.in .h3-club { opacity: 1; translate: 0; transition-delay: 1s; }
-.js .hero3.in .h3-cta { opacity: 1; translate: 0; transition-delay: 1.15s; }
+.js .hero3.in .h3-sign { opacity: 1; translate: 0; }
+.js .hero3.in .h3-club { opacity: 1; translate: 0; }
+.js .hero3.in .h3-cta { opacity: 1; translate: 0; }
 .h3-img { will-change: transform; }
 /* спокойнее кегли в квизе */
 .qz-main { font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem) !important; }
@@ -758,7 +760,7 @@ q, .lead, .step-t p, .aud p { text-wrap: pretty; }
 /* мини-фото в списке идей */
 .band-ix a { grid-template-columns: 3.5rem 2.25rem 1fr auto !important; align-items: center !important; }
 .ix-ph { width: 3.5rem; height: 3.5rem; border-radius: 12px; object-fit: cover; object-position: 50% 20%; display: block; }
-.h3-w small, .h3-sign span, .cl-k, .cl-pill { transition: color .5s, background-color .5s; }
+.h3-w small, .h3-sign span, .cl-k, .cl-pill, .cl-av em, .h3-tel, .h3-nav nav { transition: color .2s, background-color .2s; }
 
 /* ===== v9: единая система ===== */
 :root { --sec: clamp(4.375rem, 2.5rem + 4.5vw, 9rem); --head-gap: clamp(2rem, 1.5rem + 1.5vw, 3.5rem); }
