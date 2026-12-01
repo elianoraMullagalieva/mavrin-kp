@@ -509,9 +509,9 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
         </div>
         <div class="seg" id="seg" role="group" aria-label="Способ оплаты"><button type="button" data-m="once" aria-pressed="true">Сразу</button><button type="button" data-m="parts" aria-pressed="false">Тремя частями</button></div>
         <div class="parts" id="parts" hidden>
-          <div><span class="pc num">34%</span><span>Договор и&nbsp;старт</span><span class="num" data-k=".34"></span></div>
-          <div><span class="pc num">33%</span><span>Дизайн согласован</span><span class="num" data-k=".33"></span></div>
-          <div><span class="pc num">33%</span><span>Сдача сайта</span><span class="num" data-k=".33"></span></div>
+          <div><span class="pc num">34%</span><span>Договор</span><span class="num" data-k=".34"></span></div>
+          <div><span class="pc num">33%</span><span>Половина сайта готова</span><span class="num" data-k=".33"></span></div>
+          <div><span class="pc num">33%</span><span>Запуск</span><span class="num" data-k=".33"></span></div>
         </div>
         <p class="meta ip">Работаю как ИП: договор, оплата на&nbsp;расчётный счёт.</p>
       </div>
@@ -524,11 +524,11 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
     <span class="meta">Стороны пришли к&nbsp;соглашению?</span>
     <h2>Ваш ход, <span class="g">Олег</span></h2>
     <ol class="fsteps" id="fsteps">
-      <li><span class="n num">01</span><span><b>Созвон</b><small>Выбираем пакет и&nbsp;способ&nbsp;оплаты</small></span><span class="pay"></span></li>
-      <li><span class="n num">02</span><span><b>Договор</b><small>Фиксируем состав и&nbsp;сроки</small></span><span class="pay num" data-step="2"></span></li>
-      <li><span class="n num">03</span><span><b>Старт</b><small>Через неделю живой первый&nbsp;экран</small></span><span class="pay"></span></li>
-      <li><span class="n num">04</span><span><b>Дизайн согласован</b><small>Все экраны в&nbsp;цвете, тексты на&nbsp;местах</small></span><span class="pay num" data-step="4"></span></li>
-      <li><span class="n num">05</span><span><b>Сдача</b><small>Сайт запущен, показываю, как&nbsp;его&nbsp;править</small></span><span class="pay num" data-step="5"></span></li>
+      <li><span class="n num">01</span><span><b>Договор</b><small>Фиксируем пакет, состав и&nbsp;сроки</small></span><span class="pay num" data-step="1"></span></li>
+      <li><span class="n num">02</span><span><b>Созвон-брифинг</b><small>Ваши задачи, пожелания и&nbsp;вкусы. Строим бизнес-модель через&nbsp;сайт</small></span><span class="pay"></span></li>
+      <li><span class="n num">03</span><span><b>Маркетинговый прототип</b><small>Структура, смыслы и&nbsp;тексты каждого&nbsp;блока</small></span><span class="pay"></span></li>
+      <li><span class="n num">04</span><span><b>Дизайн и&nbsp;вёрстка половины&nbsp;сайта</b><small>Видите живые экраны в&nbsp;браузере и&nbsp;на&nbsp;телефоне</small></span><span class="pay num" data-step="4"></span></li>
+      <li><span class="n num">05</span><span><b>Полная вёрстка и&nbsp;запуск</b><small>Настройка, связка с&nbsp;ботом, показываю, как&nbsp;править</small></span><span class="pay num" data-step="5"></span></li>
     </ol>
     <div class="fsig"><svg viewBox="0 0 240 70" aria-hidden="true"><path id="sig3" d="M8 50c10-22 22-38 30-36 7 2-4 30-12 40-5 6-7 2-3-5 7-13 20-23 26-21 5 2-2 18 3 19 5 1 10-11 15-11 4 0-1 11 3 11 5 0 9-9 14-9s1 10 5 10c6 0 11-14 17-14 5 0 1 11 6 11 5 0 8-7 13-7 4 0 1 7 5 7 6 0 12-10 18-10 4 0 2 6 7 6 7 0 17-5 28-8 14-4 28-5 42-3"/></svg><span>Подпись под соглашением</span></div>
     <div><a class="pill light" href="./"><b>Вернуться к предложению</b><i aria-hidden="true">↗</i></a></div>
@@ -556,7 +556,7 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
     sum.textContent = fmt(t);
     document.querySelectorAll('[data-k]').forEach(e => { e.textContent = fmt(Math.round(t * +e.dataset.k)); });
     const parts = document.querySelector('#seg [data-m="parts"]').getAttribute('aria-pressed') === 'true';
-    const plan = parts ? { 2: .34, 4: .33, 5: .33 } : { 2: 1 };
+    const plan = parts ? { 1: .34, 4: .33, 5: .33 } : { 1: 1 };
     document.querySelectorAll('[data-step]').forEach(e => { const k = plan[e.dataset.step]; e.innerHTML = k ? '<em>' + Math.round(k * 100) + '%</em>' + fmt(Math.round(t * k)) : ''; });
     nm.textContent = oRef.checked ? 'Сайт + бот с партнёрской сетью' : oBot.checked ? 'Сайт + Telegram-бот' : 'Сайт под ключ';
     document.querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
