@@ -211,7 +211,8 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
 .seg { display: inline-grid; grid-template-columns: 1fr 1fr; padding: .25rem; border-radius: 999px; background: rgba(255,255,255,.1); margin-top: 1.25rem; justify-self: start; }
 .seg button { border: 0; background: transparent; color: rgba(255,255,255,.75); padding: .6rem 1.1rem; border-radius: 999px; font-size: var(--fs-meta); transition: background .3s, color .3s; }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
-.parts { display: grid; margin-top: .75rem; border-top: 1px solid rgba(255,255,255,.16); }
+.parts-h { margin-top: 1.5rem; }
+.parts { display: grid; margin-top: .5rem; border-top: 1px solid rgba(255,255,255,.16); }
 .parts div { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: .75rem; padding-block: .8rem; border-bottom: 1px solid rgba(255,255,255,.16); font-size: var(--fs-meta); align-items: baseline; }
 .parts .pc { color: rgba(255,255,255,.65); }
 .combo .ip { margin-top: .9rem; }
@@ -507,11 +508,11 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
           <button type="button" data-set="1"><span>Сайт + бот</span><span class="num">123&nbsp;000&nbsp;₽</span></button>
           <button type="button" data-set="2"><span>Сайт + бот с&nbsp;партнёркой</span><span class="num">133&nbsp;000&nbsp;₽</span></button>
         </div>
-        <div class="seg" id="seg" role="group" aria-label="Способ оплаты"><button type="button" data-m="once" aria-pressed="true">Сразу</button><button type="button" data-m="parts" aria-pressed="false">Тремя частями</button></div>
-        <div class="parts" id="parts" hidden>
-          <div><span class="pc num">34%</span><span>Договор</span><span class="num" data-k=".34"></span></div>
+        <p class="meta parts-h">Оплата в&nbsp;три части</p>
+        <div class="parts" id="parts">
+          <div><span class="pc num">33%</span><span>Договор</span><span class="num" data-k=".33"></span></div>
           <div><span class="pc num">33%</span><span>Половина сайта готова</span><span class="num" data-k=".33"></span></div>
-          <div><span class="pc num">33%</span><span>Запуск</span><span class="num" data-k=".33"></span></div>
+          <div><span class="pc num">34%</span><span>Запуск</span><span class="num" data-k=".34"></span></div>
         </div>
         <p class="meta ip">Работаю как ИП: договор, оплата на&nbsp;расчётный счёт.</p>
       </div>
@@ -555,8 +556,7 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
     let t = 105000; if (oBot.checked) t += 18000; if (oRef.checked) t += 10000;
     sum.textContent = fmt(t);
     document.querySelectorAll('[data-k]').forEach(e => { e.textContent = fmt(Math.round(t * +e.dataset.k)); });
-    const parts = document.querySelector('#seg [data-m="parts"]').getAttribute('aria-pressed') === 'true';
-    const plan = parts ? { 1: .34, 4: .33, 5: .33 } : { 1: 1 };
+    const plan = { 1: .33, 4: .33, 5: .34 };
     document.querySelectorAll('[data-step]').forEach(e => { const k = plan[e.dataset.step]; e.innerHTML = k ? '<em>' + Math.round(k * 100) + '%</em>' + fmt(Math.round(t * k)) : ''; });
     nm.textContent = oRef.checked ? 'Сайт + бот с партнёрской сетью' : oBot.checked ? 'Сайт + Telegram-бот' : 'Сайт под ключ';
     document.querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
@@ -567,12 +567,6 @@ p { margin: 0; max-width: 60ch; text-wrap: pretty; }
   oRef.addEventListener('change', () => { if (oRef.checked) oBot.checked = true; calc(); });
   document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.set; oBot.checked = k > 0; oRef.checked = k > 1; calc(); }));
   calc();
-  /* сразу или тремя частями */
-  document.querySelectorAll('#seg button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.getElementById('parts').hidden = b.dataset.m !== 'parts';
-    calc();
-  }));
   /* подпись рисуется, когда финал в кадре */
   const sig = document.getElementById('sig3');
   if (sig && 'IntersectionObserver' in window) { const L = Math.ceil(sig.getTotalLength()); sig.style.strokeDasharray = L; sig.style.strokeDashoffset = L;
